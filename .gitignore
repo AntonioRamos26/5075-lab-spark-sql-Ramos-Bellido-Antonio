@@ -1,0 +1,12 @@
+metastore_db/
+spark-warehouse/
+derby.log
+*.log
+checkpoints/
+.ivy2/
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
