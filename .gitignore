@@ -1,12 +1,24 @@
+# Metadatos y salidas locales de Spark / Hive
 metastore_db/
 spark-warehouse/
 derby.log
 *.log
+
+# Checkpoints locales y caché
 checkpoints/
+checkpoint/
 .ivy2/
 .cache/
+.hadoop/
+
+# Python
 __pycache__/
 *.pyc
-.DS_Store
+.venv/
+
+# Entorno / IDE / SO
+.env
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db

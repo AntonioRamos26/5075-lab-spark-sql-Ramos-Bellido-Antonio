@@ -19,7 +19,7 @@ SELECT id_ruta,
        COUNT(*)                      AS total_envios,
        ROUND(AVG(retraso_min), 2)    AS retraso_medio_min,
        ROUND(AVG(temperatura_c), 2)  AS temp_media_c,
-       zona                          -- la columna de partición va la última
+       zona                          
 FROM telemetria_raw
 WHERE temperatura_c IS NOT NULL
   AND retraso_min >= 0
@@ -36,6 +36,6 @@ GROUP BY id_ruta, zona;
 
 -- 4. Comprobación
 SELECT zona, COUNT(*) AS rutas, SUM(total_envios) AS envios
-FROM resumen_rutas GROUP BY zona ORDER BY zona;   -- la suma total debe ser 450
+FROM resumen_rutas GROUP BY zona ORDER BY zona;   
 
 SELECT * FROM resumen_rutas ORDER BY zona, id_ruta;
