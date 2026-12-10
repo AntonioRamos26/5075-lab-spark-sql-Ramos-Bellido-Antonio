@@ -1,0 +1,24 @@
+PS C:\Users\EXPERTO\Desktop\IA\5075-lab-spark-sql-Ramos-Bellido-Antonio> docker exec namenode hdfs dfs -ls /datos/alertas_enriquecidas/
+Found 4 items
+drwxr-xr-x   - spark supergroup          0 2026-12-10 18:57 /datos/alertas_enriquecidas/_spark_metadata
+-rw-r--r--   3 spark supergroup       2428 2026-12-10 18:57 /datos/alertas_enriquecidas/part-00000-425a6fc1-38a5-4e79-8e9b-1410cdfde057-c000.snappy.parquet
+-rw-r--r--   3 spark supergroup       2464 2026-12-10 18:57 /datos/alertas_enriquecidas/part-00000-84f22f81-8c39-4345-9097-4fd1647ca391-c000.snappy.parquet
+-rw-r--r--   3 spark supergroup        956 2026-12-10 18:57 /datos/alertas_enriquecidas/part-00000-d2d1d8dd-66cb-466e-8713-dce23c1d836b-c000.snappy.parquet
+PS C:\Users\EXPERTO\Desktop\IA\5075-lab-spark-sql-Ramos-Bellido-Antonio> docker exec spark-master /opt/spark/bin/spark-sql -e 'SELECT id_envio, id_ruta, zona, temperatura_c, desviacion_c, nivel_alerta FROM parquet.`hdfs://namenode:9000/datos/alertas_enriquecidas/`;'
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/10 19:03:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/10 19:03:48 WARN Utils: Service 'SparkUI' could not bind on port 4040. Attempting port 4041.
+26/12/10 19:03:49 WARN HiveConf: HiveConf of name hive.stats.jdbc.timeout does not exist
+26/12/10 19:03:49 WARN HiveConf: HiveConf of name hive.stats.retries.wait does not exist
+26/12/10 19:03:50 WARN ObjectStore: Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 2.3.0
+26/12/10 19:03:50 WARN ObjectStore: setMetaStoreSchemaVersion called but recording version is disabled: version = 2.3.0, comment = Set by MetaStore UNKNOWN@172.22.0.4
+Spark Web UI available at http://spark-master:4041
+Spark master: local[*], Application Id: local-1796929428537
+26/12/10 19:03:51 WARN ObjectStore: Failed to get database global_temp, returning NoSuchObjectException
+26/12/10 19:03:51 WARN ObjectStore: Failed to get database parquet, returning NoSuchObjectException
+E101    RUTA-C01        Centro  9.5     4.09    ALTA
+E102    RUTA-N01        Norte   13.2    8.02    CRITICA
+E104    RUTA-999        NULL    11.0    NULL    ALTA
+E105    RUTA-S01        Sur     14.5    9.68    CRITICA
+Time taken: 3.469 seconds, Fetched 4 row(s)
